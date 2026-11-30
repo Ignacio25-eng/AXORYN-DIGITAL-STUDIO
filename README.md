@@ -1,4 +1,4 @@
-# IG Digital Studio · Portfolio
+# Axoryn Digital Studio · Portfolio
 
 Portfolio profesional de **Ignacio Garrido**, desarrollador independiente de webs y aplicaciones a medida para pequeños negocios.
 
@@ -80,4 +80,4 @@ Consulta el aviso legal y la política de privacidad incluidos en el propio siti
 
 ---
 
-© Ignacio Garrido · IG Digital Studio
+© Ignacio Garrido · Axoryn Digital Studio
