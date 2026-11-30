@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════════
-//  IG Digital Studio · detalles «premium» de la web
+//  Axoryn Digital Studio · detalles «premium» de la web
 //  1) El hilo de luz: una línea naranja que recorre la web de sección en sección
 //     y se va dibujando al bajar, con una chispa en la punta y nodos que se encienden.
 //  2) La conexión entre los pasos del proceso de trabajo.

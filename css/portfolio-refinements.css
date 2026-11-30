@@ -1,4 +1,4 @@
-/* IG Digital Studio — refinamiento visual y responsive (noviembre 2026) */
+/* Axoryn Digital Studio — refinamiento visual y responsive (noviembre 2026) */
 :root {
   --surface-raised: #171326;
   --surface-soft: rgba(25, 20, 39, .82);
@@ -162,7 +162,7 @@ p { text-wrap: pretty; }
 }
 
 
-/* IG Digital Studio — pulido móvil y microinteracciones v3 */
+/* Axoryn Digital Studio — pulido móvil y microinteracciones v3 */
 :where(.project.card,.services .card,.step.card,.faq-item,.stack span,.btn,.live,.wa-float) {
   -webkit-tap-highlight-color: transparent;
 }
