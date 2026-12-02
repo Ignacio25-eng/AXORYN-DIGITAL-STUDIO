@@ -907,7 +907,7 @@ button:disabled{cursor:not-allowed}
 <div class="glow" aria-hidden="true"></div>
 
 <nav class="topbar" aria-label="Navegación principal"><div class="container topbar-in">
-<a class="brand" href="#inicio" aria-label="Axoryn Digital Studio, inicio"><img class="axoryn-wordmark" src="img/axoryn/horizontal.svg" alt="" width="260" height="68"></a>
+<a class="brand" href="#inicio" aria-label="Axoryn Digital Studio, inicio"><img fetchpriority="high" decoding="async" class="axoryn-wordmark" src="img/axoryn/horizontal.svg" alt="" width="260" height="68"></a>
 <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
 <div class="nav-links" id="nav-links"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="condiciones-generales.html">Cómo trabajo</a><a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a></div>
 </div></nav>
@@ -1312,7 +1312,7 @@ button:disabled{cursor:not-allowed}
 
 <footer class="sx-pie">
   <div class="container pie-fila">
-    <a class="pie-marca" href="#inicio" aria-label="Axoryn Digital Studio, volver al inicio"><img class="axoryn-footer-wordmark" src="img/axoryn/horizontal.svg" alt="" width="230" height="60"></a>
+    <a class="pie-marca" href="#inicio" aria-label="Axoryn Digital Studio, volver al inicio"><img loading="lazy" decoding="async" class="axoryn-footer-wordmark" src="img/axoryn/horizontal.svg" alt="" width="230" height="60"></a>
     <nav class="pie-legal" aria-label="Información legal"><a href="#aviso-legal">Aviso legal</a><a href="#privacidad">Política de privacidad</a><a href="condiciones-generales.html">Condiciones del servicio</a><button type="button" class="privacy-preferences" data-analytics-preferences>Preferencias de privacidad</button></nav>
     <p class="pie-copy">© 2026 Ignacio Garrido Martínez. Todos los derechos reservados.</p>
   </div>
@@ -1535,47 +1535,14 @@ button:disabled{cursor:not-allowed}
 
 </script>
 <script>
-  // ── PROYECTOS: brillo que sigue al ratón dentro de cada tarjeta ──
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.projects-bento .project').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--px', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-        card.style.setProperty('--py', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-      });
-    });
-  }
-
   // ── HERO VIVO: el panel gira con el ratón y recibe reservas «en directo» ──
   // Todo es una demostración visual (nombres y horas inventados). Con «reducir movimiento»
   // activado en el sistema no se mueve nada.
   (() => {
     const hero = document.querySelector('.hero-vivo');
     if (!hero) return;
-    const visual = hero.querySelector('.hero-visual');
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (quieto) return;
-
-    // 1) Giro 3D y foco de luz siguiendo al ratón (solo con ratón, no en pantallas táctiles)
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      let objX = 0, objY = 0, x = 0, y = 0, frame = 0;
-      const paso = () => {
-        x += (objX - x) * 0.09;
-        y += (objY - y) * 0.09;
-        visual.style.setProperty('--mx', x.toFixed(4));
-        visual.style.setProperty('--my', y.toFixed(4));
-        frame = (Math.abs(objX - x) > 0.0005 || Math.abs(objY - y) > 0.0005) ? requestAnimationFrame(paso) : 0;
-      };
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        objX = px - 0.5; objY = py - 0.5;
-        hero.style.setProperty('--sx', (px * 100).toFixed(1) + '%');
-        hero.style.setProperty('--sy', (py * 100).toFixed(1) + '%');
-        if (!frame) frame = requestAnimationFrame(paso);
-      });
-      hero.addEventListener('pointerleave', () => { objX = 0; objY = 0; if (!frame) frame = requestAnimationFrame(paso); });
-    }
 
     // 2) La demostración completa, en 4 pasos que se ven en la franja de abajo:
     //    1. el cliente reserva en la web · 2. llega el aviso · 3. la cita entra en la agenda · 4. el panel se actualiza
@@ -1709,7 +1676,7 @@ button:disabled{cursor:not-allowed}
     setTimeout(() => { if (activo && !document.hidden) nuevaReserva(); programar(); }, 1900);
   })();
 </script>
-<script src="js/premium.js?v=20261202-2"></script>
+<script defer src="js/premium.js?v=20261202-2"></script>
 <script src="js/analytics.js?v=20261202-1" defer></script>
 <script src="js/consent.js?v=20261202-1" defer></script>
 </body>
