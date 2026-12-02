@@ -901,7 +901,7 @@ button:disabled{cursor:not-allowed}
   .topbar .nav-links { max-height: calc(100dvh - 68px); overflow-y: auto; }
 }
 </style>
-<style>/* Refinamiento: menos brillo y movimiento, misma identidad. */.glow{opacity:.35}.projects-bento .project{box-shadow:0 12px 32px rgba(0,0,0,.18)}.px-pasos.conectado .px-ico{box-shadow:none}.p-acciones{flex-wrap:wrap;row-gap:10px}.p-acciones a:focus-visible{outline:2px solid #F59E0B;outline-offset:4px}</style></head>
+<style>/* Refinamiento: menos brillo y movimiento, misma identidad. */.glow{opacity:.35}.projects-bento .project{box-shadow:0 12px 32px rgba(0,0,0,.18)}.px-pasos.conectado .px-ico{box-shadow:none}.p-acciones{flex-wrap:wrap;row-gap:10px}.p-acciones a:focus-visible{outline:2px solid #F59E0B;outline-offset:4px}</style><style>.service-detail-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px auto 36px}.service-detail-links a{border:1px solid #62566e;padding:10px 14px;border-radius:8px;color:#f5eee9;text-decoration:none}.service-detail-links a:hover{border-color:#f59e0b}.privacy-preferences{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:8px}.consent-actions{display:flex;flex-wrap:wrap;gap:12px}dialog:has(#analytics-consent-title){background:#171321;color:#f4f1f8;border:1px solid #62566e;border-radius:14px;width:min(460px,calc(100% - 32px));padding:24px}dialog:has(#analytics-consent-title)::backdrop{background:#000b}.consent-actions button{background:#292134;color:white;border:1px solid #80738a;border-radius:8px;padding:12px;cursor:pointer}.consent-actions button:disabled{opacity:.55;cursor:not-allowed}</style></head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="glow" aria-hidden="true"></div>
@@ -997,7 +997,8 @@ button:disabled{cursor:not-allowed}
     </div>
   </div>
 
-  <div id="proyectos">
+  <nav class="service-detail-links" aria-label="Información detallada de los servicios"><a href="servicios/aplicaciones-de-gestion.html">Aplicaciones de gestión</a><a href="servicios/desarrollo-web.html">Desarrollo web y reservas</a><a href="servicios/automatizacion.html">Automatización</a></nav>
+<div id="proyectos">
     <h2 class="sx-titulo reveal">Proyectos <span>destacados</span></h2>
     <div class="projects projects-bento">
       <article class="card project project-star reveal">
@@ -1217,7 +1218,7 @@ button:disabled{cursor:not-allowed}
         <a class="canal" href="https://github.com/Ignacio25-eng" target="_blank" rel="noopener"><svg class="c-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
       </div>
     </div>
-    <form method="post" id="form-contacto" class="contact-form contacto-form reveal" aria-label="Formulario de contacto">
+    <form method="post" action="https://formsubmit.co/ignaciog2006@gmail.com" id="form-contacto" class="contact-form contacto-form reveal" aria-label="Formulario de contacto">
       <div class="form-fila">
         <div><label class="sr-only" for="contacto-nombre">Tu nombre</label>
         <input id="contacto-nombre" type="text" name="nombre" placeholder="Tu nombre *" autocomplete="name" maxlength="120" required></div>
@@ -1286,6 +1287,7 @@ button:disabled{cursor:not-allowed}
     <p>Mientras sea necesario para atender tu consulta y, después, durante los plazos legales. Las opiniones publicadas se mantienen hasta que pidas que se retiren.</p>
     <h3>A quién los comunicamos</h3>
     <p>No cedemos tus datos a terceros, salvo obligación legal. Para hacer llegar el formulario a nuestro correo usamos FormSubmit (formsubmit.co), que actúa solo como servicio de envío.</p>
+    <h3>Preferencias de analítica</h3><p>La analítica de visitas está desactivada. Puedes consultar tus preferencias desde el pie de página. No se cargará la etiqueta de medición hasta que se configure y se obtenga consentimiento.</p>
     <h3>Tus derechos</h3>
     <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a ignaciog2006@gmail.com. Si consideras que no se tratan bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
   </div>
@@ -1311,7 +1313,7 @@ button:disabled{cursor:not-allowed}
 <footer class="sx-pie">
   <div class="container pie-fila">
     <a class="pie-marca" href="#inicio" aria-label="Axoryn Digital Studio, volver al inicio"><img class="axoryn-footer-wordmark" src="img/axoryn/horizontal.svg" alt="" width="230" height="60"></a>
-    <nav class="pie-legal" aria-label="Información legal"><a href="#aviso-legal">Aviso legal</a><a href="#privacidad">Política de privacidad</a><a href="condiciones-generales.html">Condiciones del servicio</a></nav>
+    <nav class="pie-legal" aria-label="Información legal"><a href="#aviso-legal">Aviso legal</a><a href="#privacidad">Política de privacidad</a><a href="condiciones-generales.html">Condiciones del servicio</a><button type="button" class="privacy-preferences" data-analytics-preferences>Preferencias de privacidad</button></nav>
     <p class="pie-copy">© 2026 Ignacio Garrido Martínez. Todos los derechos reservados.</p>
   </div>
 </footer>
@@ -1513,11 +1515,15 @@ button:disabled{cursor:not-allowed}
     }
   };
 
+  let lastContactAttempt = 0;
   document.getElementById('form-contacto').addEventListener('submit', (e) => {
     e.preventDefault();
     if (e.target.getAttribute('aria-busy') === 'true') return;
     const d = new FormData(e.target);
+    if (!e.target.reportValidity()) return;
+    if (Date.now() - lastContactAttempt < 15000) { e.target.querySelector('.hint').textContent = 'Espera unos segundos antes de volver a enviar.'; return; }
     if (d.get('_honey')) return; // campo trampa: si viene relleno, es un bot
+    lastContactAttempt = Date.now();
     enviar(e.target, {
       _subject: 'Nuevo contacto desde la web: ' + d.get('tipo'),
       Nombre: d.get('nombre'),
@@ -1705,5 +1711,6 @@ button:disabled{cursor:not-allowed}
 </script>
 <script src="js/premium.js?v=20261202-2"></script>
 <script src="js/analytics.js?v=20261202-1" defer></script>
+<script src="js/consent.js?v=20261202-1" defer></script>
 </body>
 </html>
