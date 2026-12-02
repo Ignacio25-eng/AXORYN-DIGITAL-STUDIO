@@ -156,7 +156,7 @@
     position: fixed; inset: -20% -10% auto -10%; height: 90vh;
     background: radial-gradient(closest-side, rgba(255,122,0,.30), transparent 70%);
     filter: blur(40px); pointer-events: none; z-index: 0;
-    animation: drift 14s ease-in-out infinite alternate;
+    animation: none;
   }
   @keyframes drift { to { transform: translate(60px, 30px) scale(1.1); } }
 
@@ -792,7 +792,7 @@ button:disabled{cursor:not-allowed}
   .topbar .nav-links { max-height: calc(100dvh - 68px); overflow-y: auto; }
 }
 </style>
-</head>
+<style>/* Refinamiento: menos brillo y movimiento, misma identidad. */.glow{opacity:.35}.projects-bento .project{box-shadow:0 12px 32px rgba(0,0,0,.18)}.px-pasos.conectado .px-ico{box-shadow:none}.p-acciones{flex-wrap:wrap;row-gap:10px}.p-acciones a:focus-visible{outline:2px solid #F59E0B;outline-offset:4px}</style></head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="glow" aria-hidden="true"></div>
@@ -901,11 +901,11 @@ button:disabled{cursor:not-allowed}
             <div class="caso-fila"><span class="caso-et">Qué aporta</span><ul>
               <li>Control de stock, caja, horarios y vacaciones.</li>
               <li>Agenda accesible desde el móvil de cada trabajadora.</li>
-              <li>Preparada para VeriFactu.</li>
+              
             </ul></div>
             <div class="caso-fila"><span class="caso-et">Tecnologías</span><div class="p-stack"><span>.NET MAUI</span><span>C#</span><span>SQLite</span><span>Supabase</span></div></div>
           </div>
-          <div class="p-acciones"><a class="live project-video" href="https://youtu.be/jC0Qt2AbGpU" target="_blank" rel="noopener">▶ Ver vídeo de la app en funcionamiento ↗</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
+          <div class="p-acciones"><a class="live project-video" href="https://youtu.be/jC0Qt2AbGpU" target="_blank" rel="noopener">▶ Ver vídeo de la app en funcionamiento ↗</a><a class="live" href="casos/peluqueria.html">Ver caso de estudio →</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
         </div>
         <div class="p-media"><div class="p-frame"><div class="p-bar" data-deco aria-hidden="true"><i></i><i></i><i></i><span>Caja · App de gestión</span></div>
         <picture><source srcset="img/capturas/app-caja.webp" type="image/webp"><img width="1600" height="867" class="shot" src="img/capturas/app-caja.jpg" alt="Pantalla de caja de la app de gestión" loading="lazy" decoding="async"></picture></div></div>
@@ -930,7 +930,7 @@ button:disabled{cursor:not-allowed}
             </ul></div>
             <div class="caso-fila"><span class="caso-et">Tecnologías</span><div class="p-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span></div></div>
           </div>
-          <div class="p-acciones"><a class="live" href="https://ignacio25-eng.github.io/Web-Peluqueria-Alpedrete/" target="_blank" rel="noopener">Ver web en vivo ↗</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
+          <div class="p-acciones"><a class="live" href="https://ignacio25-eng.github.io/Web-Peluqueria-Alpedrete/" target="_blank" rel="noopener">Ver web en vivo ↗</a><a class="live" href="casos/peluqueria.html">Ver caso de estudio →</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
         </div>
         <template class="extra">
           <a class="ver-captura" href="img/capturas/reservas-servicios.jpg"><picture><source srcset="img/capturas/reservas-servicios.webp" type="image/webp"><img width="1600" height="900" class="shot" src="img/capturas/reservas-servicios.jpg" alt="Servicios y precios por sección" loading="lazy" decoding="async"></picture></a>
@@ -949,11 +949,11 @@ button:disabled{cursor:not-allowed}
             <div class="caso-fila"><span class="caso-et">La solución</span><p>Sitio de presentación pensado para que los clientes encuentren rápido la información práctica.</p></div>
             <div class="caso-fila"><span class="caso-et">Qué aporta</span><ul>
               <li>Diseño limpio y adaptado a móvil.</li>
-              <li>Tecnología: HTML y CSS.</li>
+              <li>Información de servicios organizada para facilitar la consulta.</li>
             </ul></div>
             <div class="caso-fila"><span class="caso-et">Tecnologías</span><div class="p-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
           </div>
-          <div class="p-acciones"><a class="live" href="https://ignacio25-eng.github.io/Web-Dietetica/" target="_blank" rel="noopener">Ver web en vivo ↗</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
+          <div class="p-acciones"><a class="live" href="https://ignacio25-eng.github.io/Web-Dietetica/" target="_blank" rel="noopener">Ver web en vivo ↗</a><a class="live" href="casos/dietetica.html">Ver caso de estudio →</a><span class="p-ver" data-deco>Ver capturas <span aria-hidden="true">→</span></span></div>
         </div>
         <template class="extra">
           <a class="ver-captura" href="img/capturas/dietetica-servicios.jpg"><picture><source srcset="img/capturas/dietetica-servicios.webp" type="image/webp"><img width="1600" height="766" class="shot" src="img/capturas/dietetica-servicios.jpg" alt="Sección de servicios" loading="lazy" decoding="async"></picture></a>
@@ -1581,7 +1581,7 @@ button:disabled{cursor:not-allowed}
 
     const programar = () => {
       clearTimeout(timer);
-      if (activo && !document.hidden) timer = setTimeout(() => { nuevaReserva(); programar(); }, 7200);
+      if (n === 0 && activo && !document.hidden) timer = setTimeout(() => { nuevaReserva(); }, 7200);
     };
 
     // Solo trabaja mientras el inicio se ve en pantalla y la pestaña está abierta
