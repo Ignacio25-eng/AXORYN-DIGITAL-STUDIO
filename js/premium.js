@@ -1,8 +1,6 @@
 // ════════════════════════════════════════════════════════════════════════
 //  Axoryn Digital Studio · detalles «premium» de la web
-//  1) El hilo de luz: una línea naranja que recorre la web de sección en sección
-//     y se va dibujando al bajar, con una chispa en la punta y nodos que se encienden.
-//  2) La conexión entre los pasos del proceso de trabajo.
+//  Iluminación de los iconos del proceso, sin líneas decorativas.
 //  3) Los iconos de servicios y del proceso se dibujan al aparecer.
 //  Sin dependencias. Con «reducir movimiento» todo se muestra ya terminado y quieto.
 // ════════════════════════════════════════════════════════════════════════
@@ -14,142 +12,14 @@
     el.setAttribute('pathLength', '100');
   });
 
-  // ── 2) Proceso: la línea que une los pasos se rellena al verla ──
+  // Iluminar los iconos sin dibujar líneas sobre las tarjetas.
   const pasos = document.querySelector('.px-pasos');
   if (pasos) {
-    const medirPista = () => {
-      const iconos = pasos.querySelectorAll('.px-ico');
-      if (iconos.length < 2) return;
-      const caja = pasos.getBoundingClientRect();
-      const a = iconos[0].getBoundingClientRect(), b = iconos[iconos.length - 1].getBoundingClientRect();
-      const horizontal = Math.abs(a.top - b.top) < 4;
-      pasos.classList.toggle('pista-h', horizontal);
-      pasos.classList.toggle('pista-v', !horizontal && Math.abs(a.left - b.left) < 4);
-      // Del centro del primer icono al centro del último
-      pasos.style.setProperty('--pista-x', (a.left + a.width / 2 - caja.left) + 'px');
-      pasos.style.setProperty('--pista-y', (a.top + a.height / 2 - caja.top) + 'px');
-      pasos.style.setProperty('--pista-w', (b.left - a.left) + 'px');
-      pasos.style.setProperty('--pista-h', (b.top - a.top) + 'px');
-    };
-    medirPista();
-    addEventListener('resize', medirPista, { passive: true });
-    addEventListener('load', medirPista);
     if (quieto || !('IntersectionObserver' in window)) pasos.classList.add('conectado');
     else new IntersectionObserver((entradas, obs) => {
-      if (entradas[0].isIntersecting) { medirPista(); pasos.classList.add('conectado'); obs.disconnect(); }
-    }, { threshold: 0.35 }).observe(pasos);
+      if (entradas[0].isIntersecting) { pasos.classList.add('conectado'); obs.disconnect(); }
+    }, { threshold: 0.15 }).observe(pasos);
   }
-
-  // ── 1) El hilo de luz ──
-  const main = document.getElementById('contenido');
-  const hero = main && main.querySelector('.hero');
-  const layout = main && main.querySelector('.layout');
-  if (!main || !hero || !layout) return;
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const capa = document.createElement('div');
-  capa.className = 'ig-hilo';
-  capa.setAttribute('aria-hidden', 'true');
-  const svg = document.createElementNS(NS, 'svg');
-  const trazo = (clase) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', clase); svg.appendChild(p); return p; };
-  const base = trazo('hilo-base'), brillo = trazo('hilo-brillo'), luz = trazo('hilo-luz');
-  const cabeza = document.createElement('i');
-  cabeza.className = 'hilo-cabeza';
-  capa.append(svg, cabeza);
-  main.prepend(capa);
-
-  // Las paradas del hilo: una por sección (a la altura de su título)
-  const paradas = ['#servicios', '#proyectos', '#proceso', '#sobre-mi', '.sx-cta', '#contacto']
-    .map((s) => main.querySelector(s)).filter(Boolean);
-  let nodos = [], largo = 0, largosNodo = [], topMain = 0, listo = false;
-
-  const yDe = (el, mTop) => {
-    const t = el.querySelector('h2') || el;
-    const r = t.getBoundingClientRect();
-    return r.top + r.height / 2 - mTop;
-  };
-
-  // Primer punto del trazo cuya altura llega a «y» (el hilo siempre baja: búsqueda binaria)
-  const largoEnY = (y) => {
-    let lo = 0, hi = largo;
-    for (let i = 0; i < 22; i++) {
-      const mid = (lo + hi) / 2;
-      if (luz.getPointAtLength(mid).y < y) lo = mid; else hi = mid;
-    }
-    return lo;
-  };
-
-  const construir = () => {
-    const m = main.getBoundingClientRect();
-    topMain = m.top + scrollY;
-    const ancho = main.clientWidth, alto = main.offsetHeight;
-    svg.setAttribute('width', ancho);
-    svg.setAttribute('height', alto);
-    svg.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
-
-    // Va por el margen izquierdo de la zona de contenido, sin tocar los textos
-    const estilo = getComputedStyle(layout);
-    const bordeContenido = layout.getBoundingClientRect().left - m.left + parseFloat(estilo.paddingLeft);
-    const x = Math.max(9, Math.round(bordeContenido - Math.min(34, bordeContenido * 0.45)));
-    const onda = Math.min(14, x - 4);
-
-    const yIni = hero.offsetHeight;                 // sale de la línea inferior del inicio
-    const ys = paradas.map((el) => yDe(el, m.top));
-    const xIni = ancho / 2;
-    let d = `M ${xIni} ${yIni} C ${xIni} ${yIni + 34}, ${x} ${yIni + 6}, ${x} ${Math.min(ys[0], yIni + 70)}`;
-    let yPrev = Math.min(ys[0], yIni + 70);
-    ys.forEach((y, i) => {
-      const s = i % 2 ? -1 : 1;
-      const dy = y - yPrev;
-      if (dy > 1) d += ` C ${x + onda * s} ${yPrev + dy * 0.33}, ${x - onda * s} ${yPrev + dy * 0.66}, ${x} ${y}`;
-      yPrev = y;
-    });
-    [base, brillo, luz].forEach((p) => p.setAttribute('d', d));
-    largo = luz.getTotalLength();
-    [brillo, luz].forEach((p) => { p.style.strokeDasharray = `${largo} ${largo}`; });
-
-    // Nodos en cada parada
-    nodos.forEach((n) => n.remove());
-    nodos = ys.map((y) => {
-      const n = document.createElement('i');
-      n.className = 'hilo-nodo';
-      n.style.transform = `translate(${x}px, ${y}px)`;
-      capa.appendChild(n);
-      return n;
-    });
-    largosNodo = ys.map((y) => largoEnY(y - 0.5));
-    listo = true;
-    pintar();
-  };
-
-  let pedido = 0;
-  const pintar = () => {
-    pedido = 0;
-    if (!listo) return;
-    if (quieto) {
-      [brillo, luz].forEach((p) => { p.style.strokeDashoffset = 0; });
-      nodos.forEach((n) => n.classList.add('on'));
-      cabeza.style.opacity = 0;
-      return;
-    }
-    // El hilo llega hasta un poco por debajo de la mitad de la pantalla
-    const objetivo = scrollY + innerHeight * 0.62 - topMain;
-    const l = objetivo <= hero.offsetHeight ? 0 : largoEnY(objetivo);
-    [brillo, luz].forEach((p) => { p.style.strokeDashoffset = largo - l; });
-    const pt = luz.getPointAtLength(l);
-    cabeza.style.transform = `translate(${pt.x}px, ${pt.y}px)`;
-    cabeza.style.opacity = l > 2 && l < largo - 2 ? 1 : 0;
-    nodos.forEach((n, i) => n.classList.toggle('on', l >= largosNodo[i]));
-  };
-  const alDesplazar = () => { if (!pedido) pedido = requestAnimationFrame(pintar); };
-
-  let espera = 0;
-  const reconstruir = () => { clearTimeout(espera); espera = setTimeout(construir, 150); };
-  addEventListener('scroll', alDesplazar, { passive: true });
-  addEventListener('resize', reconstruir, { passive: true });
-  addEventListener('load', construir);
-  if ('ResizeObserver' in window) new ResizeObserver(reconstruir).observe(main);
-  construir();
 })();
 
 // ════════════════════════════════════════════════════════════════════════
