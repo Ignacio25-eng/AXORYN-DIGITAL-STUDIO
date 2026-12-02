@@ -1,0 +1,34 @@
+name: Site quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/check-site.py
+      - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Serve site and run browser checks
+        run: |
+          python3 -m http.server 8080 > /tmp/axoryn-http.log 2>&1 &
+          node scripts/browser-checks.mjs
+      - name: Lighthouse mobile report
+        if: always()
+        run: |
+          mkdir -p reports
+          python3 -m http.server 8081 > /tmp/axoryn-lh.log 2>&1 &
+          npx lighthouse http://localhost:8081/ --chrome-flags="--headless --no-sandbox" --output=html --output=json --output-path=reports/lighthouse --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-reports
+          path: reports/
