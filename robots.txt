@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ignacio25-eng.github.io/Mi-Web/sitemap.xml
+Sitemap: https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/sitemap.xml

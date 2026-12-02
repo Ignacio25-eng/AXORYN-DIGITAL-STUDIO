@@ -8,25 +8,25 @@
 <meta name="author" content="Ignacio Garrido Martínez">
 <meta name="theme-color" content="#090711">
 <meta name="color-scheme" content="dark">
-<link rel="canonical" href="https://ignacio25-eng.github.io/Mi-Web/">
+<link rel="canonical" href="https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/">
 <link rel="icon" type="image/svg+xml" href="img/axoryn/isotipo.svg">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, X...) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="Ignacio Garrido">
+<meta property="og:site_name" content="Axoryn Digital Studio">
 <meta property="og:title" content="Axoryn Digital Studio · Apps y webs a medida para tu negocio">
 <meta property="og:description" content="Aplicaciones de gestión, webs y reservas online hechas a medida. Sierra de Guadarrama, zona norte de Madrid, Madrid centro y remoto.">
-<meta property="og:url" content="https://ignacio25-eng.github.io/Mi-Web/">
-<meta property="og:image" content="https://ignacio25-eng.github.io/Mi-Web/img/og-image.png">
+<meta property="og:url" content="https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/">
+<meta property="og:image" content="https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de Ignacio Garrido: apps y webs a medida para tu negocio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Axoryn Digital Studio · Apps y webs a medida para tu negocio">
 <meta name="twitter:description" content="Aplicaciones de gestión, webs y reservas online hechas a medida. Sierra de Guadarrama, zona norte de Madrid, Madrid centro y remoto.">
-<meta name="twitter:image" content="https://ignacio25-eng.github.io/Mi-Web/img/og-image.png">
+<meta name="twitter:image" content="https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/img/og-image.png">
 
 <!-- Datos estructurados para Google -->
 <script type="application/ld+json">
@@ -35,8 +35,8 @@
   "@type": "ProfessionalService",
   "name": "Axoryn Digital Studio",
   "description": "Desarrollo de aplicaciones de gestión, páginas web y sistemas de reservas online a medida para negocios.",
-  "url": "https://ignacio25-eng.github.io/Mi-Web/",
-  "image": "https://ignacio25-eng.github.io/Mi-Web/img/og-image.png",
+  "url": "https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/",
+  "image": "https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/img/og-image.png",
   "logo": "https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/img/axoryn/isotipo.svg",
   "email": "ignaciog2006@gmail.com",
   "telephone": "+34640169734",
@@ -780,6 +780,18 @@ button:disabled{cursor:not-allowed}
 <link rel="stylesheet" href="css/premium.css?v=20261202-1">
 <style>@media(max-width:480px){.topbar .brand small{display:none}.topbar .brand>span{font-size:.95rem}.topbar .brand{gap:8px}}</style>
 <style>.topbar .brand .axoryn-wordmark{display:block;width:260px;height:auto;max-width:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;flex-shrink:0}.pie-marca .axoryn-footer-wordmark{display:block;width:230px;height:auto;max-width:100%;object-fit:contain}@media(max-width:640px){.topbar .brand .axoryn-wordmark{width:210px}.pie-marca .axoryn-footer-wordmark{width:200px}}@media(max-width:380px){.topbar .brand .axoryn-wordmark{width:175px}}</style>
+<style>
+/* Mantener la marca y el menú dentro de la pantalla incluso con zoom. */
+.topbar-in { gap: 12px; }
+.topbar .brand { min-width: 0; }
+.topbar .brand .axoryn-wordmark { flex-shrink: 1; }
+.menu-btn { flex: 0 0 44px; min-height: 44px; }
+.pie-marca { min-width: 0; max-width: 100%; }
+.pcontent img.shot:focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .topbar .nav-links { max-height: calc(100dvh - 68px); overflow-y: auto; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -1226,6 +1238,8 @@ button:disabled{cursor:not-allowed}
   };
   menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', (e) => { if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+  addEventListener('resize', () => { if (menuBtn.offsetParent === null) setMenu(false); }, { passive: true });
 
   // ── Ventanas emergentes accesibles: foco dentro, Escape para cerrar y devolver el foco ──
   let lastFocus = null;
@@ -1304,6 +1318,12 @@ button:disabled{cursor:not-allowed}
       const copia = card.cloneNode(true);
       copia.querySelectorAll('[data-deco], template').forEach((el) => el.remove());
       pm.querySelector('.pcontent').innerHTML = copia.innerHTML;
+      pm.querySelectorAll('.pcontent img.shot').forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Ampliar captura: ' + img.alt);
+        img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
+      });
       const extra = card.querySelector('template.extra');
       pm.querySelector('.gallery').innerHTML = extra ? extra.innerHTML : '';
       pm.setAttribute('aria-label', card.querySelector('h3').textContent);
@@ -1356,14 +1376,17 @@ button:disabled{cursor:not-allowed}
     btn.disabled = true;
     btn.textContent = 'Enviando...';
     hint.classList.remove('ok', 'error');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const res = await fetch(FORM_ENDPOINT, {
+        signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(Object.assign({ _template: 'table' }, payload))
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Error al enviar');
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error al enviar');
       form.reset();
       hint.classList.add('ok');
       hint.textContent = okMsg;
@@ -1373,6 +1396,7 @@ button:disabled{cursor:not-allowed}
       hint.innerHTML = 'No se ha podido enviar ahora mismo. Escríbeme a <a href="mailto:ignaciog2006@gmail.com">ignaciog2006@gmail.com</a> o por WhatsApp y te contesto enseguida.';
       return false;
     } finally {
+      clearTimeout(timeout);
       form.removeAttribute('aria-busy');
       btn.disabled = false;
       btn.textContent = btnText;
@@ -1381,6 +1405,7 @@ button:disabled{cursor:not-allowed}
 
   document.getElementById('form-contacto').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (e.target.getAttribute('aria-busy') === 'true') return;
     const d = new FormData(e.target);
     if (d.get('_honey')) return; // campo trampa: si viene relleno, es un bot
     enviar(e.target, {
@@ -1568,6 +1593,6 @@ button:disabled{cursor:not-allowed}
     setTimeout(() => { if (activo && !document.hidden) nuevaReserva(); programar(); }, 1900);
   })();
 </script>
-<script src="js/premium.js?v=20261202-1"></script>
+<script src="js/premium.js?v=20261202-2"></script>
 </body>
 </html>

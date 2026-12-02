@@ -53,13 +53,13 @@
   const datosDe = (el) => {
     const im = el.tagName === 'IMG' ? el : el.querySelector('img');
     const jpg = el.getAttribute('href') || (im && im.getAttribute('src'));
-    return { jpg, webp: jpg.replace(/\.jpg$/i, '.webp'), alt: (im && im.alt) || 'Captura del proyecto' };
+    return { jpg, webp: im?.closest('picture')?.querySelector('source[type="image/webp"]')?.getAttribute('srcset') || '', alt: (im && im.alt) || 'Captura del proyecto' };
   };
 
   const mostrar = (i) => {
     actual = (i + grupo.length) % grupo.length;
     const c = grupo[actual];
-    fuente.srcset = c.webp;
+    if (c.webp) fuente.srcset = c.webp; else fuente.removeAttribute('srcset');
     img.src = c.jpg;
     img.alt = c.alt;
     texto.textContent = c.alt;
@@ -82,6 +82,7 @@
   const cerrar = () => {
     visor.classList.remove('abierto');
     visor.hidden = true;
+    fuente.removeAttribute('srcset');
     img.removeAttribute('src');
     if (bloqueoPropio) document.body.style.overflow = '';
     if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
