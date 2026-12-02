@@ -6,7 +6,8 @@ const errors=[], report=[];
 await mkdir('reports',{recursive:true});
 try {
  for (const width of [375,768,1440]) {
-  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  const page=await context.newPage();
   page.on('pageerror', e=>errors.push(String(e)));
   // Never send form submissions or load third-party services during tests.
   await page.route('**/*', route=>new URL(route.request().url()).hostname==='localhost'?route.continue():route.abort());
@@ -17,7 +18,7 @@ try {
    const audit=await new AxeBuilder({page}).analyze();
    report.push({path,width,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>n.target)}))});
   }
-  await page.close();
+  await context.close();
  }
 } finally { await browser.close(); await writeFile('reports/accessibility.json',JSON.stringify(report,null,2)); }
 console.log(JSON.stringify({errors,accessibilityViolations:report.reduce((a,r)=>a+r.violations.length,0)},null,2));
