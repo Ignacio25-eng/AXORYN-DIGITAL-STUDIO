@@ -780,6 +780,18 @@ button:disabled{cursor:not-allowed}
 <link rel="stylesheet" href="css/premium.css?v=20261202-1">
 <style>@media(max-width:480px){.topbar .brand small{display:none}.topbar .brand>span{font-size:.95rem}.topbar .brand{gap:8px}}</style>
 <style>.topbar .brand .axoryn-wordmark{display:block;width:260px;height:auto;max-width:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none;flex-shrink:0}.pie-marca .axoryn-footer-wordmark{display:block;width:230px;height:auto;max-width:100%;object-fit:contain}@media(max-width:640px){.topbar .brand .axoryn-wordmark{width:210px}.pie-marca .axoryn-footer-wordmark{width:200px}}@media(max-width:380px){.topbar .brand .axoryn-wordmark{width:175px}}</style>
+<style>
+/* Mantener la marca y el menú dentro de la pantalla incluso con zoom. */
+.topbar-in { gap: 12px; }
+.topbar .brand { min-width: 0; }
+.topbar .brand .axoryn-wordmark { flex-shrink: 1; }
+.menu-btn { flex: 0 0 44px; min-height: 44px; }
+.pie-marca { min-width: 0; max-width: 100%; }
+.pcontent img.shot:focus-visible { outline: 2px solid #F59E0B; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .topbar .nav-links { max-height: calc(100dvh - 68px); overflow-y: auto; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
