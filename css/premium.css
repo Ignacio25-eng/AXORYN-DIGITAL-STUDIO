@@ -333,3 +333,6 @@ a.ver-captura:hover::after, a.ver-captura:focus-visible::after { opacity: 1; tra
   .p-frame::after { display: none; }
   .visor, .visor-marco, .visor-cerrar { transition: none !important; }
 }
+
+/* Sin trazados decorativos que crucen el contenido. */
+.ig-hilo, .px-pasos::before, .px-pasos::after { display: none !important; content: none !important; }
