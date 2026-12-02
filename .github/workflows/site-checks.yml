@@ -17,6 +17,12 @@ jobs:
       - run: python3 scripts/check-site.py
       - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse
       - run: npx playwright install --with-deps chromium
+      - name: Render social preview and validate dimensions
+        run: |
+          node scripts/render-social-card.mjs
+          python3 -c "import struct; p=open('img/axoryn/social-card.png','rb').read(24); assert p[:8]==b'\\x89PNG\\r\\n\\x1a\\n' and struct.unpack('>II',p[16:24])==(1200,630)"
+          mkdir -p reports
+          cp img/axoryn/social-card.png reports/social-card.png
       - name: Serve site and run browser checks
         run: |
           python3 -m http.server 8080 > /tmp/axoryn-http.log 2>&1 &
