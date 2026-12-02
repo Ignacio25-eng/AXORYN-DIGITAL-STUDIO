@@ -28,7 +28,7 @@ Web de presentación de servicios y proceso de trabajo.
 - Presentación de servicios de desarrollo web, aplicaciones de gestión y mejoras/automatizaciones.
 - Galería de proyectos con capturas y ventanas de detalle.
 - Diseño adaptable a móvil, tablet y escritorio.
-- Formulario de contacto y formulario de opiniones con envío por FormSubmit.
+- Formulario de contacto preparado para Cloudflare Turnstile.
 - Revisión manual de las opiniones antes de publicarlas.
 - Preguntas frecuentes, aviso legal y política de privacidad.
 - Metadatos para compartir en redes y datos estructurados JSON-LD.
@@ -74,7 +74,7 @@ Mi-Web/
 
 ## Formularios y privacidad
 
-Los formularios envían los datos introducidos mediante FormSubmit para poder responder a las consultas y revisar las opiniones recibidas. Las opiniones no se publican automáticamente: se revisan antes de añadirse a la web.
+El formulario de contacto usa Cloudflare Turnstile y guarda las consultas en una bandeja privada en D1 tras activar el Worker. Los pasos de configuración están en [la guía de activación](docs/turnstile-setup.md).
 
 Consulta el aviso legal y la política de privacidad incluidos en el propio sitio para conocer los datos tratados y los derechos de las personas usuarias.
 
