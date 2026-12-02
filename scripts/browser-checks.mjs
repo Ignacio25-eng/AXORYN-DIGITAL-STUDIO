@@ -22,4 +22,4 @@ try {
  }
 } finally { await browser.close(); await writeFile('reports/accessibility.json',JSON.stringify(report,null,2)); }
 console.log(JSON.stringify({errors,accessibilityViolations:report.reduce((a,r)=>a+r.violations.length,0)},null,2));
-if(errors.length) process.exitCode=1;
+if(errors.length || report.some(r=>r.violations.length)) process.exitCode=1;
