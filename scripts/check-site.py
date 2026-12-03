@@ -40,7 +40,7 @@ for path in ROOT.rglob('*.html'):
         elif mode in ('text/javascript','application/javascript','module'): check_js(source,page.path)
 for path,page in pages.items():
     for mime, size, filename in [('image/svg+xml','any','img/axoryn/isotipo.svg'),('image/png','64x64','img/favicon.png')]:
-        if not any(a.get('type')==mime and a.get('sizes')==size and (path.parent/a.get('href','')).resolve()==ROOT/filename for a in page.icons):
+        if path.name != 'google4e8f528af5946ebe.html' and not any(a.get('type')==mime and a.get('sizes')==size and (path.parent/a.get('href','')).resolve()==ROOT/filename for a in page.icons):
             errors.append(f'{page.path}: missing favicon {filename}')
     for ref in page.refs:
         u=urlsplit(ref)
