@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/sitemap.xml
+Sitemap: https://axoryn.es/sitemap.xml

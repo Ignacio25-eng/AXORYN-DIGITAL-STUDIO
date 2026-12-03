@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/</loc>
+    <loc>https://axoryn.es/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/condiciones-generales.html</loc>
+    <loc>https://axoryn.es/condiciones-generales.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/casos/peluqueria.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/casos/dietetica.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/servicios/desarrollo-web.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/servicios/aplicaciones-de-gestion.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://ignacio25-eng.github.io/AXORYN-DIGITAL-STUDIO/servicios/automatizacion.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/casos/peluqueria.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/casos/dietetica.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/desarrollo-web.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/aplicaciones-de-gestion.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/automatizacion.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
