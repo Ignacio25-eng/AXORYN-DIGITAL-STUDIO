@@ -8,6 +8,8 @@
   let widgetId;
   let token = '';
   let sending = false;
+  let previousPayload = '';
+  let requestId = '';
 
   function showError(message) {
     status.classList.remove('ok');
@@ -25,6 +27,12 @@
     if (sending || !token || !form.reportValidity()) return;
     const fields = new FormData(form);
     if (fields.get('_honey')) return;
+    const payload = { Nombre: fields.get('nombre'), Email: fields.get('email'), 'Qué necesita': fields.get('tipo'), Mensaje: fields.get('mensaje') };
+    const fingerprint = JSON.stringify(payload);
+    if (fingerprint !== previousPayload || !requestId) {
+      requestId = crypto.randomUUID();
+      previousPayload = fingerprint;
+    }
     sending = true;
     form.setAttribute('aria-busy', 'true');
     button.disabled = true;
@@ -34,17 +42,15 @@
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
-          Nombre: fields.get('nombre'),
-          Email: fields.get('email'),
-          'Qué necesita': fields.get('tipo'),
-          Mensaje: fields.get('mensaje'),
-          token
+          ...payload, requestId, token
         })
       });
       if (!response.ok || (await response.json()).success !== true) throw new Error();
       form.reset();
+      previousPayload = '';
+      requestId = '';
       status.classList.remove('error');
       status.classList.add('ok');
       status.textContent = '¡Gracias! Tu mensaje me ha llegado. Te respondo en un plazo máximo de 48 horas laborables.';

@@ -6,6 +6,7 @@ import worker from '../backend/contact-worker.mjs';
 
 test('el Worker solo entrega tokens válidos y confirma el almacenamiento', async (t) => {
   const origin = 'https://axoryn.es';
+  const requestId = 'c47bf9ba-3316-41ec-80f3-4986bb1fa2af';
   const message = {
     Nombre: 'Prueba', Email: 'prueba@example.com', 'Qué necesita': 'Otro', Mensaje: 'Consulta ficticia'
   };
@@ -21,7 +22,7 @@ test('el Worker solo entrega tokens válidos y confirma el almacenamiento', asyn
     return worker.fetch(new Request('https://worker.example', {
       method: 'POST',
       headers: { Origin: requestOrigin, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...message, token })
+      body: JSON.stringify({ ...message, token, requestId })
     }), env);
   }
   assert.equal((await submit('token', 'https://other.example')).status, 403);
@@ -38,7 +39,7 @@ test('el Worker solo entrega tokens válidos y confirma el almacenamiento', asyn
   const forwarded = deliver.mock.calls[0].arguments[0];
   assert.equal(forwarded.headers.get('Authorization'), 'Bearer test-only');
   assert.deepEqual(await forwarded.json(), {
-    name: 'Prueba', email: 'prueba@example.com', type: 'Otro', message: 'Consulta ficticia'
+    name: 'Prueba', email: 'prueba@example.com', type: 'Otro', message: 'Consulta ficticia', requestId
   });
   result = { success: false, 'error-codes': ['timeout-or-duplicate'] };
   assert.equal((await submit('token')).status, 403);
@@ -54,18 +55,19 @@ test('el receptor exige el secreto y confirma solo una inserción correcta', asy
   });
   t.after(() => { delete crypto.subtle.timingSafeEqual; });
   const run = t.mock.fn(async () => ({ success: true }));
-  const bind = t.mock.fn(() => ({ run }));
+  const saved = { name: 'Prueba', email: 'prueba@example.com', project_type: 'Otro', message: 'Consulta ficticia' };
+  const bind = t.mock.fn(() => ({ run, first: async () => saved }));
   const env = { CONTACT_DELIVERY_SECRET: 'test-only', CONTACT_INBOX: { prepare: () => ({ bind }) } };
   function deliver(authorization) {
     return receiver.fetch(new Request('https://receiver/contact', {
       method: 'POST', headers: { Authorization: authorization },
-      body: JSON.stringify({ name: 'Prueba', email: 'prueba@example.com', type: 'Otro', message: 'Consulta ficticia' })
+      body: JSON.stringify({ name: 'Prueba', email: 'prueba@example.com', type: 'Otro', message: 'Consulta ficticia', requestId: 'c47bf9ba-3316-41ec-80f3-4986bb1fa2af' })
     }), env);
   }
   assert.equal((await deliver('Bearer incorrect')).status, 401);
   assert.equal(run.mock.callCount(), 0);
   assert.deepEqual(await (await deliver('Bearer test-only')).json(), { success: true });
-  assert.deepEqual(bind.mock.calls[0].arguments, ['Prueba', 'prueba@example.com', 'Otro', 'Consulta ficticia']);
+  assert.deepEqual(bind.mock.calls[0].arguments, ['Prueba', 'prueba@example.com', 'Otro', 'Consulta ficticia', 'c47bf9ba-3316-41ec-80f3-4986bb1fa2af']);
   run.mock.mockImplementation(async () => ({ success: false }));
   assert.equal((await deliver('Bearer test-only')).status, 503);
 });

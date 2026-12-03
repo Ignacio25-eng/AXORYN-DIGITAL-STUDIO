@@ -1,4 +1,4 @@
-name = "axoryn-contact"
+name = "axoryn-contact-worker"
 main = "contact-worker.mjs"
 compatibility_date = "2026-12-02"
 workers_dev = true
@@ -9,4 +9,4 @@ ALLOWED_ORIGINS = "https://axoryn.es,https://www.axoryn.es"
 
 [[services]]
 binding = "CONTACT_RECEIVER"
-service = "axoryn-contact-receiver"
+service = "axoryn-contact-storage"

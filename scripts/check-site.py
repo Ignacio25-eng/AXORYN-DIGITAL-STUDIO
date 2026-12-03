@@ -6,9 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 errors = []
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__(); self.ids=set(); self.refs=[]; self.scripts=[]; self.mode=None; self.buf=[]
+        super().__init__(); self.icons=[]; self.ids=set(); self.refs=[]; self.scripts=[]; self.mode=None; self.buf=[]
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag=='link' and a.get('rel')=='icon': self.icons.append(a)
         if a.get('id'):
             if a['id'] in self.ids: errors.append(f"{self.path}: duplicate id {a['id']}")
             self.ids.add(a['id'])
@@ -38,6 +39,9 @@ for path in ROOT.rglob('*.html'):
             except ValueError as e: errors.append(f'{page.path}: JSON-LD {e}')
         elif mode in ('text/javascript','application/javascript','module'): check_js(source,page.path)
 for path,page in pages.items():
+    for mime, size, filename in [('image/svg+xml','any','img/axoryn/isotipo.svg'),('image/png','64x64','img/favicon.png')]:
+        if path.name != 'google4e8f528af5946ebe.html' and not any(a.get('type')==mime and a.get('sizes')==size and (path.parent/a.get('href','')).resolve()==ROOT/filename for a in page.icons):
+            errors.append(f'{page.path}: missing favicon {filename}')
     for ref in page.refs:
         u=urlsplit(ref)
         if u.scheme or u.netloc: continue

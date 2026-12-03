@@ -2,7 +2,7 @@
 
 Portfolio profesional de **Ignacio Garrido**, desarrollador independiente de webs y aplicaciones a medida para pequeños negocios.
 
-🌐 **Web publicada:** https://ignacio25-eng.github.io/Mi-Web/
+🌐 **Web publicada:** https://axoryn.es/
 
 El objetivo de la web es presentar servicios, mostrar proyectos y facilitar que un negocio pueda explicar qué necesita y ponerse en contacto.
 
@@ -28,7 +28,7 @@ Web de presentación de servicios y proceso de trabajo.
 - Presentación de servicios de desarrollo web, aplicaciones de gestión y mejoras/automatizaciones.
 - Galería de proyectos con capturas y ventanas de detalle.
 - Diseño adaptable a móvil, tablet y escritorio.
-- Formulario de contacto preparado para Cloudflare Turnstile.
+- Formulario de contacto con Cloudflare Turnstile y D1.
 - Revisión manual de las opiniones antes de publicarlas.
 - Preguntas frecuentes, aviso legal y política de privacidad.
 - Metadatos para compartir en redes y datos estructurados JSON-LD.
@@ -74,7 +74,7 @@ Mi-Web/
 
 ## Formularios y privacidad
 
-El formulario de contacto usa Cloudflare Turnstile y guarda las consultas en una bandeja privada en D1 tras activar el Worker. Los pasos de configuración están en [la guía de activación](docs/turnstile-setup.md).
+El formulario guarda las consultas en D1 y genera avisos por correo sin incluir los datos del cliente. Véase [guía de activación](docs/turnstile-setup.md).
 
 Consulta el aviso legal y la política de privacidad incluidos en el propio sitio para conocer los datos tratados y los derechos de las personas usuarias.
 
