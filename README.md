@@ -2,7 +2,7 @@
 
 Portfolio profesional de **Ignacio Garrido**, desarrollador independiente de webs y aplicaciones a medida para pequeños negocios.
 
-🌐 **Web publicada:** https://ignacio25-eng.github.io/Mi-Web/
+🌐 **Web publicada:** https://axoryn.es/
 
 El objetivo de la web es presentar servicios, mostrar proyectos y facilitar que un negocio pueda explicar qué necesita y ponerse en contacto.
 
