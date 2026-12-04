@@ -34,13 +34,42 @@ export default {
   }
 };
 
-// Durable notification queue in D1. No contact details are sent to the email provider.
+function notificationBody(row, from, fullEmailFrom) {
+  const subject = 'Nueva consulta en Axoryn';
+  const notice = `Nueva consulta #${row.id}`;
+  const email = { from, to: ['contacto@axoryn.es'], subject };
+  // Keep the original payload for older enquiries, including in-flight retries.
+  if (!(row.received_at_epoch >= fullEmailFrom)) {
+    return { ...email, text: `${notice}. Accede al panel privado de Cloudflare D1 para consultarla.` };
+  }
+
+  email.text = [
+    notice,
+    '',
+    `Nombre: ${row.name}`,
+    `Correo: ${row.email}`,
+    `Tipo de proyecto: ${row.project_type}`,
+    '',
+    'Mensaje:',
+    row.message
+  ].join('\n');
+  if (/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(row.email)) {
+    email.reply_to = row.email;
+  }
+  return email;
+}
+
+// Durable notification queue in D1.
 export async function notifyPending(env) {
   if (!env.RESEND_API_KEY || !env.NOTIFY_FROM) throw new Error('Notification service not configured');
   const db = env.CONTACT_INBOX;
   const now = Math.floor(Date.now()/1000);
+  const cutoff = env.FULL_CONTACT_EMAIL_FROM;
+  const fullEmailFrom = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(cutoff)
+    ? Date.parse(cutoff) / 1000
+    : Infinity;
   await db.prepare("UPDATE contact_messages SET notification_state='failed' WHERE notification_state='pending' AND request_id IS NOT NULL AND lease_until <= ? AND (notification_attempts >= 8 OR (first_attempt_at IS NOT NULL AND first_attempt_at <= ?))").bind(now, now-23*3600).run();
-  const {results} = await db.prepare("SELECT id, request_id FROM contact_messages WHERE notification_state='pending' AND request_id IS NOT NULL AND notification_attempts < 8 AND next_attempt_at <= ? AND lease_until <= ? ORDER BY id LIMIT 5").bind(now,now).all();
+  const {results} = await db.prepare("SELECT id, request_id, name, email, project_type, message, unixepoch(received_at) AS received_at_epoch FROM contact_messages WHERE notification_state='pending' AND request_id IS NOT NULL AND notification_attempts < 8 AND next_attempt_at <= ? AND lease_until <= ? ORDER BY id LIMIT 5").bind(now,now).all();
   for (const row of results) {
     const claim = await db.prepare("UPDATE contact_messages SET notification_attempts=notification_attempts+1, first_attempt_at=COALESCE(first_attempt_at, ?), lease_until=? WHERE id=? AND notification_state='pending' AND notification_attempts < 8 AND next_attempt_at <= ? AND lease_until <= ? AND (first_attempt_at IS NULL OR first_attempt_at > ?) RETURNING notification_attempts").bind(now,now+120,row.id,now,now,now-23*3600).first();
     if (!claim) continue;
@@ -49,7 +78,7 @@ export async function notifyPending(env) {
       const response=await fetch('https://api.resend.com/emails',{
         method:'POST',
         headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'axoryn-contact/'+row.request_id},
-        body:JSON.stringify({from:env.NOTIFY_FROM,to:['contacto@axoryn.es'],subject:'Nueva consulta en Axoryn',text:'Nueva consulta #'+row.id+'. Accede al panel privado de Cloudflare D1 para consultarla.'}),
+        body:JSON.stringify(notificationBody(row, env.NOTIFY_FROM, fullEmailFrom)),
         signal:AbortSignal.timeout(8000)
       });
       accepted=response.ok;
