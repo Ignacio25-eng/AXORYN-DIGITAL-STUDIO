@@ -11,14 +11,13 @@ jobs:
     env:
       SUPABASE_URL: https://fwfosfwiqxvuawxqrpib.supabase.co
       SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-      HEALTH_TABLE: ${{ vars.SUPABASE_HEALTH_TABLE }}
     steps:
       - name: Check database read access
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "$SUPABASE_KEY" || ! "$HEALTH_TABLE" =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
-            echo "::error::Configure SUPABASE_PUBLISHABLE_KEY and SUPABASE_HEALTH_TABLE first."
+          if [[ -z "$SUPABASE_KEY" ]]; then
+            echo "::error::Configure SUPABASE_PUBLISHABLE_KEY first."
             exit 1
           fi
           case "$SUPABASE_KEY" in
@@ -26,7 +25,8 @@ jobs:
             *) echo "::error::Use a publishable key, not an administrative key."; exit 1 ;;
           esac
           curl --silent --show-error --fail --retry 2 --max-time 20 \
-            --head --output /dev/null \
+            --output /tmp/axoryn-health.json \
             -H "apikey: $SUPABASE_KEY" \
-            "$SUPABASE_URL/rest/v1/$HEALTH_TABLE?select=*&limit=0"
+            "$SUPABASE_URL/rest/v1/rpc/axoryn_healthcheck"
+          python3 -c 'import json; assert json.load(open("/tmp/axoryn-health.json")) is True'
           echo "Supabase CRM REST database check succeeded."
