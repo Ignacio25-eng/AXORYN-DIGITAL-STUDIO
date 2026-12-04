@@ -1,0 +1,9 @@
+name = "axoryn-contact-storage"
+main = "contact-receiver.mjs"
+compatibility_date = "2026-12-02"
+workers_dev = false
+preview_urls = false
+
+# D1 binding CONTACT_INBOX is managed in dashboard; add actual database_id before CLI deployment.
+[triggers]
+crons = ["* * * * *"]

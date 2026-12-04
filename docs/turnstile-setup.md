@@ -1,8 +1,9 @@
-# Protección de contacto (preparada, no desplegada)
-Se mantiene el formulario actual hasta completar y verificar la migración.
-1. Crear widget Managed de Axoryn en Cloudflare, restringido al hostname definitivo.
-2. Desplegar backend/contact-worker.mjs como Worker independiente. Configurar ALLOWED_ORIGINS con los orígenes HTTPS exactos y TURNSTILE_SECRET mediante secretos del Worker, nunca GitHub ni frontend.
-3. Configurar CONTACT_DELIVERY_URL y CONTACT_DELIVERY_SECRET para un receptor autenticado que entregue o almacene el mensaje y confirme success:true. No usar FormSubmit público como receptor final si se quiere eliminar el bypass.
-4. Configurar el frontend con la clave pública y la URL del Worker; usar action contact, enviar token, resetear tras cada intento. Retirar el endpoint anterior y desactivar su recepción para evitar bypass. Revisar privacidad de proveedores.
-5. Activar límites de solicitudes en Cloudflare y probar token ausente, inválido, repetido, origen ajeno, fallo del receptor y envío legítimo. CORS no es autenticación.
-No usar claves de Begoña ni datos reales en pruebas. No se ha desplegado ningún servicio ni se ha activado la protección.
+# Activación del formulario de Axoryn — NO fusionar antes de verificar
+
+Configuración del panel: Turnstile Managed para axoryn.es y www.axoryn.es, Worker público axoryn-contact-worker, privado axoryn-contact-storage, D1 axoryn-contact-db. Service binding CONTACT_RECEIVER y D1 CONTACT_INBOX. No publicar secretos. El formulario utiliza la clave pública y URL ya configuradas.
+
+1. D1: conservar las seis columnas originales. Ejecutar backend/contact-inbox-migration.sql una sola vez (comprobar PRAGMA table_info antes). No borrar datos existentes. Los registros antiguos sin request_id no generan notificaciones automáticamente.
+2. En Resend, verificar un subdominio dedicado de envío, p. ej. avisos.axoryn.es. No cambiar registros MX de axoryn.es (OVH). Crear API key restringida al envío. En el Worker privado, añadir RESEND_API_KEY como Secret y NOTIFY_FROM como texto (p. ej. Axoryn <notificaciones@avisos.axoryn.es>). Revisar privacidad y condiciones del proveedor.
+3. Actualizar los dos Workers desde los archivos backend/contact-receiver.mjs y backend/contact-worker.mjs de esta rama. Mantener todos los bindings y secretos ya configurados. El privado no debe tener URL pública ni preview. Activar Cron Trigger * * * * * en el privado. No desplegar con Wrangler sin completar database_id y comprobar configuración.
+4. El navegador cancela a los 10 s y conserva el UUID para reintentar el mismo contenido durante la visita. El Worker aplica presupuesto de 8,5 s; no es una garantía de latencia real. D1 impide duplicados del mismo UUID. La confirmación indica almacenamiento, no entrega de email. Cron intenta enviar avisos sin datos de cliente, con reintentos limitados y clave idempotente. 'sent' significa aceptado por proveedor, no entrega garantizada. Revisar filas failed y pending. No reintentar manualmente una clave expirada sin verificar entrega.
+5. Antes del merge, probar el frontend en entorno de pruebas autorizado, los orígenes, tokens inválidos, duplicados, fallo del receptor, notificación real, recuperación y latencia móvil. Verificar los checks de GitHub. Revisar política de privacidad y retención. Mantener FormSubmit hasta que se valide el reemplazo. No eliminar Workers antiguos sin revisar dependencias.

@@ -1219,7 +1219,7 @@ button:disabled{cursor:not-allowed}
         <a class="canal" href="https://github.com/Ignacio25-eng" target="_blank" rel="noopener"><svg class="c-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
       </div>
     </div>
-    <form method="post" action="https://formsubmit.co/contacto@axoryn.es" id="form-contacto" class="contact-form contacto-form reveal" aria-label="Formulario de contacto">
+    <form method="post" id="form-contacto" data-endpoint="https://axoryn-contact-worker.axoryn-studio.workers.dev" data-sitekey="0x4AAAAAAGeI80ufBRjE-A4C" class="contact-form contacto-form reveal" aria-label="Formulario de contacto">
       <div class="form-fila">
         <div><label class="sr-only" for="contacto-nombre">Tu nombre</label>
         <input id="contacto-nombre" type="text" name="nombre" placeholder="Tu nombre *" autocomplete="name" maxlength="120" required></div>
@@ -1237,11 +1237,13 @@ button:disabled{cursor:not-allowed}
       </select>
       <label class="sr-only" for="contacto-mensaje">Cuéntame tu idea</label>
       <textarea id="contacto-mensaje" name="mensaje" rows="5" placeholder="Cuéntame tu proyecto… *" maxlength="5000" required></textarea>
+      <div id="contacto-turnstile"></div>
       <div class="form-pie">
         <label class="privacy-check"><input type="checkbox" required> <span>He leído y acepto la <a href="#privacidad">política de privacidad</a>.</span></label>
-        <button class="btn btn-primary form-enviar" type="submit">Enviar mensaje</button>
+        <button class="btn btn-primary form-enviar" type="submit" disabled>Enviar mensaje</button>
       </div>
       <p class="hint" id="contacto-status" role="status" aria-live="polite" aria-atomic="true">Te respondo en un plazo máximo de 48 horas laborables al email que me dejes.</p>
+      <noscript><p>Activa JavaScript para enviar el formulario o contacta por correo o WhatsApp.</p></noscript>
     </form>
   </div>
 </section>
@@ -1287,7 +1289,7 @@ button:disabled{cursor:not-allowed}
     <h3>Cuánto tiempo los guardamos</h3>
     <p>Mientras sea necesario para atender tu consulta y, después, durante los plazos legales. Las opiniones publicadas se mantienen hasta que pidas que se retiren.</p>
     <h3>A quién los comunicamos</h3>
-    <p>No cedemos tus datos a terceros, salvo obligación legal. Para hacer llegar el formulario a nuestro correo usamos FormSubmit (formsubmit.co), que actúa solo como servicio de envío.</p>
+    <p>Utilizamos Cloudflare Turnstile para verificar los envíos y Cloudflare Workers y D1 para recibir y almacenar las consultas. Resend se utiliza para notificar la recepción de una consulta al correo de Axoryn, sin incluir el nombre, correo ni mensaje del cliente en la notificación.</p>
     <h3>Preferencias de analítica</h3><p>La analítica de visitas está desactivada. Puedes consultar tus preferencias desde el pie de página. No se cargará la etiqueta de medición hasta que se configure y se obtenga consentimiento.</p>
     <h3>Tus derechos</h3>
     <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a contacto@axoryn.es. Si consideras que no se tratan bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
@@ -1481,61 +1483,6 @@ button:disabled{cursor:not-allowed}
     });
   });
 
-  // ── Envío de formularios con FormSubmit: llegan directos al correo ──
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/contacto@axoryn.es';
-  const enviar = async (form, payload, okMsg, btnText) => {
-    const hint = form.querySelector('.hint');
-    const btn = form.querySelector('button[type="submit"]');
-    form.setAttribute('aria-busy', 'true');
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
-    hint.classList.remove('ok', 'error');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        signal: controller.signal,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({ _template: 'table' }, payload))
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Error al enviar');
-      form.reset();
-      hint.classList.add('ok');
-      hint.textContent = okMsg;
-      window.dispatchEvent(new CustomEvent('axoryn:conversion', { detail: { name: 'generate_lead' } }));
-      return true;
-    } catch (err) {
-      hint.classList.add('error');
-      hint.innerHTML = 'No se ha podido enviar ahora mismo. Escríbeme a <a href="mailto:contacto@axoryn.es">contacto@axoryn.es</a> o por WhatsApp y te contesto enseguida.';
-      return false;
-    } finally {
-      clearTimeout(timeout);
-      form.removeAttribute('aria-busy');
-      btn.disabled = false;
-      btn.textContent = btnText;
-    }
-  };
-
-  let lastContactAttempt = 0;
-  document.getElementById('form-contacto').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (e.target.getAttribute('aria-busy') === 'true') return;
-    const d = new FormData(e.target);
-    if (!e.target.reportValidity()) return;
-    if (Date.now() - lastContactAttempt < 15000) { e.target.querySelector('.hint').textContent = 'Espera unos segundos antes de volver a enviar.'; return; }
-    if (d.get('_honey')) return; // campo trampa: si viene relleno, es un bot
-    lastContactAttempt = Date.now();
-    enviar(e.target, {
-      _subject: 'Nuevo contacto desde la web: ' + d.get('tipo'),
-      Nombre: d.get('nombre'),
-      Email: d.get('email'),
-      'Qué necesita': d.get('tipo'),
-      Mensaje: d.get('mensaje')
-    }, '¡Gracias! Tu mensaje me ha llegado. Te respondo en un plazo máximo de 48 horas laborables.', 'Enviar mensaje');
-  });
-
 </script>
 <script>
   // ── HERO VIVO: el panel gira con el ratón y recibe reservas «en directo» ──
@@ -1556,6 +1503,7 @@ button:disabled{cursor:not-allowed}
     const dwHoras = hero.querySelector('[data-demo="horas"]');
     const dwBtn = hero.querySelector('[data-demo="btn"]');
     const vuelo = hero.querySelector('.demo-vuelo');
+    const visual = vuelo?.offsetParent || hero.querySelector('.hero-visual');
     const marcarPaso = (num) => pasos.forEach((p) => {
       const k = +p.dataset.paso;
       p.classList.toggle('activo', k === num);
@@ -1598,7 +1546,7 @@ button:disabled{cursor:not-allowed}
 
     // El punto de luz viaja del botón «Reservar» de la web hasta la agenda del panel (Web Animations, solo transform)
     const volar = () => {
-      if (!vuelo || !vuelo.animate || getComputedStyle(vuelo).display === 'none') return;
+      if (!visual || !vuelo || !vuelo.animate || getComputedStyle(vuelo).display === 'none') return;
       const base = visual.getBoundingClientRect();
       const a = dwBtn.getBoundingClientRect(), b = lista.getBoundingClientRect();
       const x0 = a.left + a.width / 2 - base.left, y0 = a.top + a.height / 2 - base.top;
@@ -1680,6 +1628,7 @@ button:disabled{cursor:not-allowed}
   })();
 </script>
 <script defer src="js/premium.js?v=20261202-2"></script>
+<script src="js/contact.js" defer></script>
 <script src="js/analytics.js?v=20261202-1" defer></script>
 <script src="js/consent.js?v=20261202-1" defer></script>
 </body>

@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/check-site.py
+      - run: node --test scripts/contact.test.mjs
       - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse
       - run: npx playwright install --with-deps chromium
       - name: Render social preview and validate dimensions
