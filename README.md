@@ -74,7 +74,7 @@ Mi-Web/
 
 ## Formularios y privacidad
 
-El formulario guarda las consultas en D1 y genera avisos por correo sin incluir los datos del cliente. Véase [guía de activación](docs/turnstile-setup.md).
+El formulario guarda las consultas en D1. El Worker privado puede enviar las consultas nuevas completas al buzón de Axoryn, con la dirección de la persona en el campo «Responder a». Véase [guía de activación](docs/turnstile-setup.md).
 
 Consulta el aviso legal y la política de privacidad incluidos en el propio sitio para conocer los datos tratados y los derechos de las personas usuarias.
 
