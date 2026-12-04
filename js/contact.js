@@ -76,28 +76,32 @@
     showError('No se pudo cargar la verificación. Recarga la página o usa el correo o WhatsApp.');
   }
 
-  const script = document.createElement('script');
-  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-  script.onerror = verificationError;
-  script.onload = () => {
-    window.turnstile.ready(() => {
-      try {
-        widgetId = window.turnstile.render(widget, {
-          sitekey,
-          action: 'contact',
-          size: 'flexible',
-          callback(value) {
-            token = value;
-            button.disabled = sending;
-          },
-          'expired-callback': clearToken,
-          'timeout-callback': clearToken,
-          'error-callback': verificationError
-        });
-      } catch {
-        verificationError();
-      }
-    });
+  const renderWidget = () => {
+    try {
+      widgetId = window.turnstile.render(widget, {
+        sitekey,
+        action: 'contact',
+        size: 'flexible',
+        callback(value) {
+          token = value;
+          button.disabled = sending;
+        },
+        'expired-callback': clearToken,
+        'timeout-callback': clearToken,
+        'error-callback': verificationError
+      });
+    } catch {
+      verificationError();
+    }
   };
-  document.head.append(script);
+
+  if (typeof window.turnstile?.render === 'function') {
+    renderWidget();
+  } else {
+    window.axorynTurnstileLoaded = renderWidget;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=axorynTurnstileLoaded';
+    script.onerror = verificationError;
+    document.head.append(script);
+  }
 })();

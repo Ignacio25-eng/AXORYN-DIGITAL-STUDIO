@@ -20,6 +20,22 @@ try {
   }
   await context.close();
  }
+ // Exercise animation with normal motion and the explicit Turnstile loading callback.
+ const smoke=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ const page=await smoke.newPage();
+ page.on('pageerror', e=>errors.push(String(e)));
+ await page.route('**/*', route=>{
+   const url=new URL(route.request().url());
+   if(url.hostname==='localhost') return route.continue();
+   if(url.hostname==='challenges.cloudflare.com' && url.pathname==='/turnstile/v0/api.js') {
+     return route.fulfill({contentType:'application/javascript',body:"window.turnstile={ready(){throw new Error('Unexpected ready call')},render(el,opts){opts.callback('mock-token');return 1},reset(){}};window.axorynTurnstileLoaded?.();"});
+   }
+   return route.abort();
+ });
+ await page.goto('http://localhost:8080/');
+ try { await page.locator('#form-contacto button[type=submit]').filter({visible:true}).waitFor({state:'attached'}); await page.waitForFunction(()=>!document.querySelector('#form-contacto button[type=submit]').disabled,{},{timeout:5000}); } catch { errors.push('Turnstile did not enable the contact form'); }
+ await page.waitForTimeout(3000);
+ await smoke.close();
 } finally { await browser.close(); await writeFile('reports/accessibility.json',JSON.stringify(report,null,2)); }
 console.log(JSON.stringify({errors,accessibilityViolations:report.reduce((a,r)=>a+r.violations.length,0)},null,2));
 if(errors.length || report.some(r=>r.violations.length)) process.exitCode=1;

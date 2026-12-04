@@ -1503,6 +1503,7 @@ button:disabled{cursor:not-allowed}
     const dwHoras = hero.querySelector('[data-demo="horas"]');
     const dwBtn = hero.querySelector('[data-demo="btn"]');
     const vuelo = hero.querySelector('.demo-vuelo');
+    const visual = vuelo?.offsetParent || hero.querySelector('.hero-visual');
     const marcarPaso = (num) => pasos.forEach((p) => {
       const k = +p.dataset.paso;
       p.classList.toggle('activo', k === num);
@@ -1545,7 +1546,7 @@ button:disabled{cursor:not-allowed}
 
     // El punto de luz viaja del botón «Reservar» de la web hasta la agenda del panel (Web Animations, solo transform)
     const volar = () => {
-      if (!vuelo || !vuelo.animate || getComputedStyle(vuelo).display === 'none') return;
+      if (!visual || !vuelo || !vuelo.animate || getComputedStyle(vuelo).display === 'none') return;
       const base = visual.getBoundingClientRect();
       const a = dwBtn.getBoundingClientRect(), b = lista.getBoundingClientRect();
       const x0 = a.left + a.width / 2 - base.left, y0 = a.top + a.height / 2 - base.top;
