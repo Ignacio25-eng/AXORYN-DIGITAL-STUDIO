@@ -16,7 +16,9 @@ jobs:
           node-version: '22'
       - run: python3 scripts/check-site.py
       - run: node --test scripts/contact.test.mjs
-      - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse
+      - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse html-validate@11.29.0
+      - name: Validate HTML documents
+        run: npx html-validate index.html 404.html condiciones-generales.html 'casos/*.html' 'servicios/*.html'
       - run: npx playwright install --with-deps chromium
       - name: Render social preview and validate dimensions
         run: |
@@ -39,3 +41,21 @@ jobs:
         with:
           name: quality-reports
           path: reports/
+  pages-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+      - name: Verify the publishing output
+        run: |
+          test -f _site/index.html
+          test -f _site/404.html
+          test -f _site/CNAME
+          test -f _site/google4e8f528af5946ebe.html
+          test -f _site/robots.txt
+          test -f _site/sitemap.xml
+          test -f _site/img/capturas/gestion-demo-inicio.webp
+          test ! -e _site/backend
+          test ! -e _site/docs
+          test ! -e _site/scripts
+          test ! -e _site/Program.cs

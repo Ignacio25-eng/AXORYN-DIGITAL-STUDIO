@@ -8,3 +8,8 @@ obj/
 # Sistema
 Thumbs.db
 Desktop.ini
+
+# Pruebas locales
+node_modules/
+reports/
+img/axoryn/social-card.png

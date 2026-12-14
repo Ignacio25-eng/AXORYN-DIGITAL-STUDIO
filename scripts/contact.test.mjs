@@ -28,6 +28,14 @@ test('el Worker solo entrega tokens válidos y confirma el almacenamiento', asyn
     }), env);
   }
   assert.equal((await submit('token', 'https://other.example')).status, 403);
+  const preflight = await worker.fetch(new Request('https://worker.example', {
+    method: 'OPTIONS',
+    headers: { Origin: origin, 'Access-Control-Request-Method': 'POST' }
+  }), env);
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), origin);
+  assert.equal(preflight.headers.get('Cache-Control'), 'no-store');
+  assert.equal(preflight.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal((await submit()).status, 400);
   result = { success: false };
   assert.equal((await submit('invalid')).status, 403);

@@ -1,6 +1,6 @@
 # Axoryn Digital Studio · Portfolio
 
-Portfolio profesional de **Ignacio Garrido**, desarrollador independiente de webs y aplicaciones a medida para pequeños negocios.
+Portfolio profesional de **Ignacio Garrido Martínez**, fundador de Axoryn Digital Studio y desarrollador independiente. Ofrece diseño web, aplicaciones de gestión y automatización a medida en Madrid y la Sierra de Guadarrama, con servicio remoto en toda España.
 
 🌐 **Web publicada:** https://axoryn.es/
 
@@ -9,17 +9,17 @@ El objetivo de la web es presentar servicios, mostrar proyectos y facilitar que 
 ## Proyectos
 
 ### Aplicación de gestión para peluquería
-Aplicación de gestión con agenda, caja, stock y control del equipo.
+Aplicación con agenda, caja, stock y control del equipo. Es un proyecto para un negocio real en desarrollo y validación. La imagen muestra una demostración. [Caso de estudio](https://axoryn.es/casos/peluqueria.html).
 
-![Vista de caja de la aplicación de gestión](img/capturas/app-caja.jpg)
+![Demostración de la caja de la aplicación de gestión](img/capturas/gestion-demo-caja.webp)
 
 ### Web de reservas para peluquería
-Web de presentación con servicios, galería y solicitud de citas online.
+Web de presentación con servicios, galería y solicitud de citas online. [Ver proyecto](https://ignacio25-eng.github.io/Web-Peluqueria-Alpedrete/).
 
 ![Servicios de la web de reservas](img/capturas/reservas-servicios.jpg)
 
 ### Web para dietética
-Web de presentación de servicios y proceso de trabajo.
+Web de presentación de servicios y proceso de trabajo incluida en el portfolio. [Caso de estudio](https://axoryn.es/casos/dietetica.html).
 
 ![Servicios de la web para dietética](img/capturas/dietetica-servicios.jpg)
 
@@ -29,7 +29,6 @@ Web de presentación de servicios y proceso de trabajo.
 - Galería de proyectos con capturas y ventanas de detalle.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Formulario de contacto con Cloudflare Turnstile y D1.
-- Revisión manual de las opiniones antes de publicarlas.
 - Preguntas frecuentes, aviso legal y política de privacidad.
 - Metadatos para compartir en redes y datos estructurados JSON-LD.
 - Navegación por teclado y soporte para movimiento reducido.
@@ -58,6 +57,8 @@ http://localhost:5080
 ```
 
 También puedes abrir directamente `index.html` en un navegador para revisar la versión estática.
+
+Para validar cambios, ejecuta `python3 scripts/check-site.py` y `node --test scripts/contact.test.mjs` con Node.js 22. GitHub Actions ejecuta también las pruebas de navegador y genera informes de axe y Lighthouse.
 
 ## Estructura principal
 

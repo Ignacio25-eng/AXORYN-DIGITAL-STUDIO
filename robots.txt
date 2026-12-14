@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Preferencias para rastreadores de entrenamiento.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
 Sitemap: https://axoryn.es/sitemap.xml
