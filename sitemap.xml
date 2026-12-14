@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://axoryn.es/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://axoryn.es/condiciones-generales.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://axoryn.es/casos/peluqueria.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://axoryn.es/casos/dietetica.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://axoryn.es/servicios/desarrollo-web.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://axoryn.es/servicios/aplicaciones-de-gestion.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://axoryn.es/servicios/automatizacion.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://axoryn.es/casos/peluqueria.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://axoryn.es/casos/dietetica.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/desarrollo-web.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/aplicaciones-de-gestion.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://axoryn.es/servicios/automatizacion.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
