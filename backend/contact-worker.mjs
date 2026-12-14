@@ -4,7 +4,7 @@ export default {
   const deadline=Date.now()+8500;
   const origin=req.headers.get('Origin');
   const allowed=(env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
-  const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'};
+  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
   if(allowed.includes(origin)) Object.assign(headers,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});
   const reply=(status,message)=>new Response(JSON.stringify({success:status===200,message}),{status,headers});
   if(!allowed.includes(origin)) return reply(403,'Origen no autorizado');

@@ -1,0 +1,11 @@
+# Keep development files in GitHub and publish only website content on axoryn.es.
+exclude:
+  - backend/
+  - docs/
+  - scripts/
+  - Properties/
+  - Mi-Web.csproj
+  - Mi-Web.slnx
+  - Program.cs
+  - node_modules/
+  - reports/

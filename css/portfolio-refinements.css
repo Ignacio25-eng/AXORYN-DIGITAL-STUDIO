@@ -248,7 +248,7 @@ p { text-wrap: pretty; }
   .app-body { min-height: 0; }
   .app-main { padding: 14px 9px 10px; }
   .app-heading { align-items: center; }
-  .app-heading h2 { font-size: clamp(.94rem, 4vw, 1.08rem); }
+  .app-greeting { font-size: clamp(.94rem, 4vw, 1.08rem); }
   .app-heading p { line-height: 1.4; }
   .today-pill { flex: 0 0 auto; }
   .app-stats { grid-template-columns: repeat(3, minmax(0,1fr)); }
