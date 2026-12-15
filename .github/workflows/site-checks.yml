@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/check-site.py
+      - run: python3 -m unittest discover -s scripts -p 'test_indexnow.py'
+      - run: python3 scripts/indexnow.py --all --dry-run
       - run: node --test scripts/contact.test.mjs
       - run: npm install --no-save --package-lock=false playwright @axe-core/playwright lighthouse html-validate@11.29.0
       - name: Validate HTML documents
