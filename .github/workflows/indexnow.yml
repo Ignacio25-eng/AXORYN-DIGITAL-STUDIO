@@ -1,0 +1,36 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'css/**'
+      - 'js/**'
+      - 'img/**'
+      - 'a89cf57d9c6e4b7f8e164ab3d05c2f71.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Notify only after public content matches
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            python3 scripts/indexnow.py --all
+          else
+            python3 scripts/indexnow.py --before "$BEFORE"
+          fi
