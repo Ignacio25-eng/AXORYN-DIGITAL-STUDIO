@@ -66,7 +66,7 @@ try {
  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
  assert.equal(await menu.evaluate(el => el === document.activeElement), true);
 
- const trigger = page.getByRole('button', { name: 'Ver capturas: App de gestión para peluquería' });
+ const trigger = page.getByRole('button', { name: 'Ver capturas de la web y la aplicación del salón' });
  await trigger.focus();
  await page.keyboard.press('Enter');
  const project = page.locator('#proyecto-modal');
